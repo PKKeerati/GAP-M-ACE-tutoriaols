@@ -1,12 +1,13 @@
 ### A Pluto.jl notebook ###
-# v0.19.38
+# v0.20.8
 
 using Markdown
 using InteractiveUtils
 
-# ╔═╡ e5af15c0-84e8-11ee-11a4-7be33f619d04
+# ╔═╡ 00597d2e-062b-4254-a111-15709d5ad195
 begin
 	using Pkg
+	cd("C:/Users/Keerati/Documents/GitHub/GAP-M-ACE-tutoriaols/ACEpotential_2023/Tutorials/")
 	Pkg.activate(".")
 	Pkg.add("LaTeXStrings")
 	Pkg.add("MultivariateStats")
@@ -15,6 +16,7 @@ begin
 	using LaTeXStrings, MultivariateStats, Plots, Printf, Statistics, Suppressor
 end
 
+# ╔═╡ a55c7ebb-aaa9-438e-a407-57a9c43960ea
 begin
 	Pkg.activate(".")
 	Pkg.Registry.add("General")  # only needed when installing Julia for the first time
@@ -56,8 +58,11 @@ md"""
 begin
 	Si_tiny_dataset, _, _ = ACEpotentials.example_dataset("Si_tiny");
 	
-	download("https://www.dropbox.com/scl/fi/mzd7zcb1x1l4rw5eswxcd/gp_iter6_sparse9k.xml.xyz?rlkey=o4avtpkka6jnqn7qg375vg7z0&dl=0",
-	         "Si_dataset.xyz");
+	#Big dataset
+	if !isfile("Si_dataset.xyz")
+		download("https://www.dropbox.com/scl/fi/z6lvcpx3djp775zenz032/Si-PRX-2018.xyz?rlkey=ja5e9z99c3ta1ugra5ayq5lcv&st=cs6g7vbu&dl=1",
+			 "Si_dataset.xyz");
+	end
 	
 	Si_dataset = read_extxyz("Si_dataset.xyz");
 end;
@@ -99,7 +104,7 @@ begin
 	p = scatter(
 	     descriptors_trans[1,:], descriptors_trans[2,:], descriptors_trans[3,:],
 	     marker=:circle, linewidth=0, group=config_types_tiny, legend=:right)
-	plot!(p, xlabel="PC1", ylabel="PC2", zlabel="PC3", camera=(20,10))
+	plot!(p, xlabel="PC1", ylabel="PC2", zlabel="PC3", camera=(20,50))
 end
 
 # ╔═╡ edaee407-1653-48f2-a33f-326353e62ce9
@@ -132,7 +137,8 @@ GC.gc()
 
 # ╔═╡ Cell order:
 # ╠═252323d6-ca55-44aa-94e3-dd232c780b83
-# ╠═e5af15c0-84e8-11ee-11a4-7be33f619d04
+# ╠═00597d2e-062b-4254-a111-15709d5ad195
+# ╠═a55c7ebb-aaa9-438e-a407-57a9c43960ea
 # ╟─520798f1-3a59-4d1f-b617-8c787822d2ca
 # ╠═f2ee641e-76af-4267-adc6-f554974bf0bd
 # ╟─13a20f55-3a1a-4a5a-80e9-acdb8b7fae8d

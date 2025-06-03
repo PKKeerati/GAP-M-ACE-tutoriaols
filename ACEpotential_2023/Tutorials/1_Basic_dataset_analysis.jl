@@ -8,6 +8,7 @@ using InteractiveUtils
 begin
 	# add and load general packages used in this notebook.
 	using Pkg
+	cd("C:/Users/Keerati/Documents/GitHub/GAP-M-ACE-tutoriaols/ACEpotential_2023/Tutorials/")
 	Pkg.activate(".")
 	Base.active_project()
 	Pkg.instantiate()
@@ -21,7 +22,7 @@ end;
 # ╔═╡ 1b5cb9ff-8487-4e75-b17b-3a373bb8a1b0
 begin
 	Pkg.activate(".")
-	Pkg.Registry.add("General")  # only needed when installing Julia for the first time
+	#Pkg.Registry.add("General")  # only needed when installing Julia for the first time
 	Pkg.Registry.add(RegistrySpec(url="https://github.com/ACEsuit/ACEregistry"))
 	Pkg.add(PackageSpec(name="ACEpotentials", version="0.6.7"))
 	using ACEpotentials
@@ -34,6 +35,9 @@ ACEpotentials normally requires Julia 1.9. For detailed installation instruction
 
 Warning: You may need to run the following command two or three times before it succeeds fully.
 """
+
+# ╔═╡ d1e7fd42-c510-412a-ab35-c0dfe0d22d9f
+Pkg.instantiate()
 
 # ╔═╡ 812e8964-f6a8-4574-9db1-a499f47e6aaf
 md"""
@@ -88,7 +92,7 @@ begin
 	end
 	
 	Si_dataset = read_extxyz("Si_dataset.xyz");
-end;
+end
 
 # ╔═╡ e4b8188f-48ae-47e9-af20-c870cddd588d
 md"""
@@ -224,6 +228,7 @@ end
 # ╔═╡ Cell order:
 # ╠═e3f3878b-67b8-4a28-b689-fac7a77d8136
 # ╠═da3158ce-84dd-11ee-0e81-3516ae8782d9
+# ╠═d1e7fd42-c510-412a-ab35-c0dfe0d22d9f
 # ╠═812e8964-f6a8-4574-9db1-a499f47e6aaf
 # ╠═1b5cb9ff-8487-4e75-b17b-3a373bb8a1b0
 # ╠═07540757-a430-456d-8053-db1f34842734
@@ -242,10 +247,10 @@ end
 # ╠═0093e684-dcba-43a1-bbf9-b43341b49adf
 # ╠═8a33d459-6fd1-44e4-986f-e51b4c852fba
 # ╠═cb3f1c8d-1042-43bf-a357-9562b140f743
-# ╠═62d46ac2-e194-4730-8bbe-bc652f8056ee
-# ╠═7890b7b8-2bb4-440e-8ff9-f01ba316dc0a
+# ╟─62d46ac2-e194-4730-8bbe-bc652f8056ee
+# ╟─7890b7b8-2bb4-440e-8ff9-f01ba316dc0a
 # ╠═0b79e0b5-3a83-4431-ae9a-81950c457c60
-# ╠═486c7dfa-10d9-4587-931e-45f4556d4477
+# ╟─486c7dfa-10d9-4587-931e-45f4556d4477
 # ╠═f3cba55e-19ee-445f-8caf-167483f3bdc0
 # ╠═d060defc-3881-4d13-9f11-158bf103ef15
 # ╠═5b4944fd-411a-45ec-a97b-8abc38febf50

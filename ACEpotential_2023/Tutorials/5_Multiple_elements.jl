@@ -7,6 +7,7 @@ using InteractiveUtils
 # ╔═╡ 81f97bc0-8546-11ee-3ef6-414aa5615b41
 begin
 	using Pkg
+	cd("C:/Users/Keerati/Documents/GitHub/GAP-M-ACE-tutoriaols/ACEpotential_2023/Tutorials/")
 	Pkg.activate(".")
 	Pkg.add("LaTeXStrings")
 	Pkg.add("MultivariateStats")
